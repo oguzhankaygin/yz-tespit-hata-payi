@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <title>Hata Payı olasılık eğrisi</title>
+  <rect width="192" height="192" rx="35" fill="#20345c"/>
+  <path d="M40 44v108h112" fill="none" stroke="#b1c6fb" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M44 145c19-41 44-69 98-82" fill="none" stroke="#fff4da" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="142" cy="63" r="12" fill="#ffad79"/>
+</svg>

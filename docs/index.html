@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="tr" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#20345c">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="description" content="YZ tespit araçlarında yanlış işaretlerin öğrenci ve kurum ölçeğindeki etkisini hesaplayın.">
+  <title>YZ Tespit Aracı Hata Payı Simülatörü</title>
+  <link rel="stylesheet" href="stil.css">
+  <link rel="icon" href="ikon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="ikon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="atla" href="#hesap">Hesaplayıcıya geç</a>
+  <header>
+    <div class="cerceve ust">
+      <a class="marka" href="./"><img src="ikon.svg" width="34" height="34" alt=""> Hata Payı</a>
+      <nav aria-label="Bölümler">
+        <a href="#kurum">Kurum</a>
+        <a href="#guven">Bayes</a>
+        <a href="#politika">Politika notu</a>
+      </nav>
+    </div>
+    <div class="cerceve giris">
+      <h1>YZ tespitinde yanlış işaret riski</h1>
+      <p>Bir ödevde küçük görünen hata oranı, her teslimde yeniden karşınıza çıkar. Öğrenci ve bölüm ölçeğinde ne anlama geldiğini hesaplayın.</p>
+    </div>
+  </header>
+  <main id="hesap" class="cerceve">
+    <noscript>Hesaplayıcıyı kullanmak için JavaScript’i etkinleştirin.</noscript>
+    <form id="girdiler" novalidate>
+      <p id="durum" class="hata" role="status"></p>
+      <section aria-labelledby="ben-baslik">
+        <div class="bolum-baslik">
+          <h2 id="ben-baslik">Benim riskim</h2>
+          <p>Başlangıç değerleri örnektir. Aracınızın belgelerindeki veya bağımsız çalışmalardaki oranları girin.</p>
+        </div>
+        <div class="iki">
+          <div class="ayar">
+            <label>Ödev başına yanlış pozitif (%) <input id="fp" type="number" min="0" max="100" step="any" value="1" required></label>
+            <div class="dugmeler" role="group" aria-label="Örnek yanlış pozitif oranları">
+              <button type="button" data-fp="1">%1</button><button type="button" data-fp="5">%5</button><button type="button" data-fp="10">%10</button>
+            </div>
+            <label>Ödev sayısı <input id="odev" type="number" min="0" max="100000" value="96" required></label>
+            <label>En az kaç yanlış işaret? <input id="esik" type="number" min="0" max="100001" value="2" required></label>
+            <details>
+              <summary>Ödev sayısını dönemlere göre hesapla</summary>
+              <p>Örnek plan 4 yıl boyunca yılda 8 ders ve ders başına 3 ödevdir.</p>
+              <div class="yardimci">
+                <label>Dönem <input id="donem" type="number" min="0" max="100000" value="8"></label>
+                <label>Ders / dönem <input id="ders" type="number" min="0" max="100000" value="4"></label>
+                <label>Ödev / ders <input id="ders-odev" type="number" min="0" max="100000" value="3"></label>
+              </div>
+              <button id="plan" type="button">Ödev sayısına uygula</button>
+              <p id="plan-durum" class="hata" role="status"></p>
+            </details>
+          </div>
+          <div class="sonuc">
+            <p class="metrik-etiket">En az bir yanlış işaret olasılığı</p>
+            <output class="metrik" id="risk" for="fp odev">—</output>
+            <p id="ogrenci-ozet"></p>
+            <p class="varsayim">Hesap, yanlış işaretlerin ödevler arasında bağımsız olduğunu varsayar. Benzer yazım tarzı yanlış işaretleri birbiriyle ilişkili kılabilir.</p>
+          </div>
+        </div>
+        <figure>
+          <figcaption>Ödev sayısı arttıkça risk</figcaption>
+          <div id="egri"></div>
+          <ul class="lejant" id="egri-lejant"></ul>
+          <details><summary>Risk eğrisinin tablosu</summary><div id="egri-tablo"></div></details>
+        </figure>
+        <figure>
+          <figcaption>Monte Carlo simülasyonu</figcaption>
+          <p id="monte-ozet"></p>
+          <div id="histogram"></div>
+          <details><summary>Histogram tablosu</summary><div id="histogram-tablo"></div></details>
+        </figure>
+      </section>
+      <section id="kurum" aria-labelledby="kurum-baslik">
+        <div class="bolum-baslik">
+          <h2 id="kurum-baslik">Bölüm/kurum geneli</h2>
+          <p>Her öğrencinin yukarıdaki sayıda ödevi YZ kullanmadan teslim ettiğini varsayın. Dönemlik hesap için dönem başına ödev sayısını girin.</p>
+        </div>
+        <div class="iki">
+          <div class="ayar"><label>Öğrenci sayısı <input id="ogrenci" type="number" min="0" max="1000000000" value="5000" required></label></div>
+          <div class="sonuc">
+            <p class="metrik-etiket">En az bir kez yanlış işaretlenmesi beklenen öğrenci</p>
+            <output class="metrik" id="kurum-sonuc" for="fp odev ogrenci">—</output>
+          </div>
+        </div>
+      </section>
+      <section id="guven" aria-labelledby="guven-baslik">
+        <div class="bolum-baslik">
+          <h2 id="guven-baslik">İşaret ne kadar güvenilir?</h2>
+          <p>Bayes hesabı, işaretlenen bir ödevin gerçekten YZ kullanılarak hazırlanmış olma olasılığını gösterir.</p>
+        </div>
+        <div class="iki">
+          <div class="ayar">
+            <label>Gerçek YZ kullanım oranı (%) <input id="taban" type="number" min="0" max="100" step="any" value="10" required></label>
+            <label>Duyarlılık (%) <input id="duyarlilik" type="number" min="0" max="100" step="any" value="90" required></label>
+            <p>Duyarlılık, YZ kullanılmış ödevlerin doğru işaretlenme oranıdır.</p>
+          </div>
+          <div class="sonuc">
+            <p class="metrik-etiket">İşaretlenen ödevde gerçek YZ kullanımı olasılığı</p>
+            <output class="metrik" id="ppv" for="fp taban duyarlilik">—</output>
+            <p id="masum"></p>
+          </div>
+        </div>
+        <figure>
+          <figcaption>1.000 ödev nasıl dağılır?</figcaption>
+          <div id="izgara"></div>
+          <div id="bayes-tablo"></div>
+        </figure>
+      </section>
+    </form>
+    <section id="politika" aria-labelledby="politika-baslik">
+      <div class="bolum-baslik">
+        <h2 id="politika-baslik">Politika notu</h2>
+        <p>Hesabı öğrenci temsilcisine veya kurumunuza sunabileceğiniz kısa bir not olarak indirin.</p>
+      </div>
+      <div class="dugmeler">
+        <button class="birincil" id="indir" type="button" disabled>Markdown indir</button>
+        <button id="yazdir" type="button" disabled>Yazdır</button>
+      </div>
+      <article id="not" aria-label="Politika notu önizlemesi"></article>
+      <details class="claude">
+        <summary>Claude ile kuruma uyarlama</summary>
+        <label>Kurumunuzla ilgili bağlam (isteğe bağlı)
+          <textarea id="baglam" maxlength="4000" rows="3"></textarea>
+        </label>
+        <p>Claude’a aktarım, istemi kendi sohbetinize yapıştırdığınızda gerçekleşir.</p>
+        <div class="dugmeler"><button id="claude-ac" type="button" disabled>Claude’da aç</button></div>
+        <label id="istem-alani" hidden>Kopyalanabilir istem <textarea id="istem" rows="5" readonly></textarea></label>
+        <label>Claude yanıtı <textarea id="yanit" maxlength="100000" rows="5"></textarea></label>
+        <button id="dogrula" type="button" disabled>Yanıtı doğrula</button>
+        <p id="claude-durum" role="status"></p>
+        <article id="uyarlama" aria-label="Doğrulanan Claude yanıtı"></article>
+      </details>
+    </section>
+  </main>
+  <footer class="cerceve">
+    <a href="https://oguzhankaygin.github.io/yazim-sureci-gunlugu/">Yazım Süreci Günlüğü</a>
+    <a href="https://oguzhankaygin.github.io/ders-yz-rehberi/">Ders Bazlı YZ Kullanım Rehberi</a>
+  </footer>
+</body>
+</html>

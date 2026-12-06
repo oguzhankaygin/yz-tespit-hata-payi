@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "YZ Tespit Aracı Hata Payı Simülatörü",
+  "short_name": "Hata Payı",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f4ee",
+  "theme_color": "#20345c",
+  "icons": [
+    {"src": "ikon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "ikon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "ikon.svg", "sizes": "any", "type": "image/svg+xml"}
+  ]
+}

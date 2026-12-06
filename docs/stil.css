@@ -1,0 +1,115 @@
+:root {
+  color-scheme: light dark;
+  --zemin: #f5f4ee;
+  --yuzey: #fffef8;
+  --metin: #202b3f;
+  --ikincil: #465165;
+  --kenar: #b1b6bd;
+  --izgara: #c7cad0;
+  --vurgu: #294ba0;
+  --sonuc: #e4ebfa;
+  --hata: #9a3025;
+  --seri0: #254ba8;
+  --seri1: #8b4429;
+  --seri2: #5e3f85;
+  font: 100%/1.55 system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --zemin: #141c29;
+    --yuzey: #1c2738;
+    --metin: #f3f2e9;
+    --ikincil: #c3cbda;
+    --kenar: #7a889c;
+    --izgara: #536176;
+    --vurgu: #aebfff;
+    --sonuc: #26385b;
+    --hata: #ffb4a7;
+    --seri0: #a4baff;
+    --seri1: #ffb19b;
+    --seri2: #debbff;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--zemin); color: var(--metin); }
+a { color: var(--vurgu); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--vurgu); outline-offset: 3px; }
+.atla { position: absolute; top: .5rem; left: .5rem; padding: .5rem; background: var(--yuzey); transform: translateY(-160%); }
+.atla:focus { transform: none; }
+.cerceve { width: min(100% - 2rem, 68rem); margin-inline: auto; }
+header { background: #20345c; color: #fffdf4; }
+header a { color: inherit; }
+header :focus-visible { outline-color: #fffdf4; }
+.ust { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .6rem 1.5rem; padding-block: .9rem; border-bottom: 1px solid #7183a5; }
+.marka, nav { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1.15rem; }
+.marka { text-decoration: none; font-weight: 750; }
+nav a { display: inline-block; padding-block: .18rem; }
+.giris { padding-block: clamp(2.2rem, 7vw, 5rem); }
+h1, h2, h3, h4, p { margin: 0; }
+h1, h2, figcaption { font-family: Georgia, serif; }
+h1 { max-width: 15ch; font-size: clamp(2.55rem, 7.6vw, 5.6rem); line-height: .98; font-weight: 500; letter-spacing: -.045em; }
+.giris p { margin-top: 1.4rem; max-width: 52ch; color: #e1e9fb; font-size: 1.08rem; }
+section { padding-block: clamp(2rem, 5vw, 4rem); border-bottom: 1px solid var(--kenar); }
+.bolum-baslik { display: grid; gap: .65rem; margin-bottom: 1.6rem; }
+.bolum-baslik p { max-width: 65ch; color: var(--ikincil); }
+h2 { font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.08; letter-spacing: -.028em; font-weight: 500; }
+.iki { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: clamp(1rem, 3vw, 2.5rem); }
+.ayar, .sonuc { padding: clamp(1rem, 3vw, 2rem); border: 1px solid var(--kenar); }
+.ayar { background: var(--yuzey); display: grid; gap: .85rem; align-content: start; }
+.sonuc { display: grid; align-content: center; gap: .8rem; background: var(--sonuc); }
+.metrik-etiket { font-weight: 690; }
+.metrik { color: var(--vurgu); font-family: Georgia, serif; font-size: clamp(2rem, 7vw, 5.25rem); line-height: 1.05; font-variant-numeric: lining-nums tabular-nums; overflow-wrap: anywhere; }
+.varsayim { border-top: 1px solid var(--kenar); padding-top: .8rem; color: var(--ikincil); }
+label { display: grid; gap: .3rem; min-width: 0; font-weight: 620; }
+input, textarea, button { font: inherit; font-size: max(1rem, 16px); color: var(--metin); background: var(--yuzey); border: 1px solid var(--kenar); border-radius: .3rem; padding: .5rem .65rem; }
+input, textarea { width: 100%; min-width: 0; }
+textarea { resize: vertical; }
+button { cursor: pointer; min-height: 2.75rem; font-weight: 650; }
+button:disabled { cursor: default; opacity: .54; }
+button:hover:enabled { border-color: var(--vurgu); }
+.birincil { background: #2d4d9a; color: white; }
+.dugmeler { display: flex; flex-wrap: wrap; gap: .5rem; }
+.yardimci { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr)); gap: .45rem; margin-block: .7rem; }
+details { padding-block: .65rem; border-top: 1px solid var(--kenar); }
+summary { cursor: pointer; font-weight: 650; }
+details > :not(summary) { margin-top: .7rem; }
+.hata { color: var(--hata); font-weight: 650; }
+#durum:not(:empty) { padding-top: 1rem; }
+figure { background: var(--yuzey); border: 1px solid var(--kenar); padding: clamp(.65rem, 2.5vw, 1.75rem); margin: 1.2rem 0 0; }
+figcaption { font-size: clamp(1.35rem, 3vw, 1.85rem); }
+figure svg { display: block; width: min(100%, 51rem); margin-inline: auto; overflow: visible; }
+svg text { fill: var(--metin); font: 13px system-ui, sans-serif; }
+.izgara-cizgi { stroke: var(--izgara); }
+.secim { stroke: var(--ikincil); stroke-dasharray: 2 5; }
+.seri { fill: none; stroke-width: 3; }
+.seri-0 { stroke: var(--seri0); }
+.seri-1 { stroke: var(--seri1); stroke-dasharray: 9 5; }
+.seri-2 { stroke: var(--seri2); stroke-dasharray: 2 5; stroke-linecap: round; }
+.lejant { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem 1.4rem; padding: 0; list-style: none; }
+.lejant li::before { content: ''; display: inline-block; width: 1.8rem; border-top: 3px solid var(--seri0); margin-right: .4rem; vertical-align: middle; }
+.lejant .lejant-1::before { border-top: 3px dashed var(--seri1); }
+.lejant .lejant-2::before { border-top: 3px dotted var(--seri2); }
+.cubuk { fill: var(--seri0); }
+.TP { fill: #315dac; } .FP { fill: #9b412d; } .FN { fill: #61418a; } .TN { fill: #536075; }
+.kare-simgesi { stroke: white; stroke-width: .6; fill: none; }
+#bayes-tablo { margin-top: 1rem; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: .45rem clamp(.22rem, 1vw, .8rem); border-bottom: 1px solid var(--kenar); text-align: start; overflow-wrap: anywhere; }
+article { overflow-wrap: anywhere; }
+article:not(:empty) { padding: clamp(1rem, 3vw, 2rem); border: 1px solid var(--kenar); background: var(--yuzey); margin-top: 1rem; }
+article h4 { margin-top: 1rem; }
+article p, article li { margin-top: .4rem; }
+.claude { margin-top: 1.6rem; }
+footer { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; padding-block: 1.5rem; }
+@media (max-width: 43rem) {
+  .iki { grid-template-columns: minmax(0, 1fr); }
+  svg text { font-size: 16px; }
+}
+@media print {
+  :root { color-scheme: light; }
+  body { background: white; color: black; font-size: 10.5pt; }
+  body > :not(main), main > :not(#politika), #politika > :not(#not) { display: none !important; }
+  main.cerceve { width: auto; }
+  #politika, #not:not(:empty) { padding: 0; margin: 0; border: 0; background: white; }
+}
