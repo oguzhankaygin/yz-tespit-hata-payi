@@ -6,7 +6,7 @@
 
 ## Kullanım
 
-1. **Benim riskim** bölümünde ödev başına yanlış pozitif oranını ve YZ kullanmadan teslim ettiğiniz ödev sayısını girin. İsterseniz dönem × dönem başına ders × ders başına ödev hesabını kullanın. Eşiği değiştirerek birden fazla yanlış işaretin olasılığını görün. Eğri örnek oranları karşılaştırır. Tohumu 1 olan 5.000 öğrencilik Monte Carlo histogramı aynı girdilerde tekrarlanabilir.
+1. **Benim riskim** bölümünde ödev başına yanlış pozitif oranını ve YZ kullanmadan teslim ettiğiniz ödev sayısını girin. İsterseniz dönem × dönem başına ders × ders başına ödev hesabını kullanın. Eşiği değiştirerek birden fazla yanlış işaretin olasılığını görün. **Yayımlanmış oranlardan seç** listesinden kaynağı belli bir oranı (OpenAI 2023: yanlış pozitif %9, duyarlılık %26; Turnitin 2023 belge düzeyi <%1 ve cümle düzeyi ~%4 beyanları; Liang vd. 2023: anadili İngilizce olmayan yazarların TOEFL kompozisyonlarında ortalama %61,22) tek tıkla uygulayabilirsiniz. Oran değiştirilmediği sürece politika notunun sonuna kaynak ve atıf eklenir. Eğri örnek oranları karşılaştırır. Tohumu 1 olan 5.000 öğrencilik Monte Carlo histogramı aynı girdilerde tekrarlanabilir.
 2. **Bölüm/kurum geneli** bölümüne aynı sayıda ödev teslim eden öğrenci sayısını girin. Dönemlik sonuç için dönem başına ödev sayısını kullanın.
 3. **İşaret ne kadar güvenilir?** bölümüne gerçek YZ kullanım oranını ve duyarlılığı girin. Bin karelik ızgara, işaretlenen ve işaretlenmeyen ödevleri gerçek durumlarına göre ayırır. Grafikleri tablolarıyla da okuyabilirsiniz.
 4. **Politika notu** bölümünde aynı sayılarla hazırlanan kısa Türkçe notu Markdown olarak indirin veya yazdırın.
@@ -47,11 +47,19 @@ Dört yıl × yılda 8 ders × ders başına 3 ödev = 96 ödev.
 
 | Ödev başına yanlış pozitif | Öğrencinin en az bir yanlış işaret riski | 5.000 öğrencide en az bir kez yanlış işaretlenen beklenen kişi |
 | --- | ---: | ---: |
-| %1 | %61,9 | 3.094,8 |
-| %5 | %99,3 | 4.963,7 |
-| %10 | %100,0 | 4.999,8 |
+| %1 | %61,9 | ≈ 3.095 |
+| %5 | %99,3 | ≈ 4.964 |
+| %10 | %100,0 | ≈ 5.000 |
 
 Son satırdaki yüzde bir ondalık basamağa yuvarlanmıştır. Gerçek YZ kullanım oranı %10, duyarlılık %90 ve yanlış pozitif oranı %5 ise 1.000 ödevde 90 doğru pozitif, 45 yanlış pozitif, 10 yanlış negatif ve 855 doğru negatif beklenir. İşaretlenen ödevlerde gerçek YZ kullanımı yaklaşık %66,7 olur.
+
+### Yayımlanmış oranların kaynakları
+
+- OpenAI (2023). [New AI classifier for indicating AI-written text](https://openai.com/index/new-ai-classifier-for-indicating-ai-written-text/). Araç düşük doğruluk nedeniyle 20 Temmuz 2023'te kapatıldı.
+- Turnitin (2023). [Understanding false positives within our AI writing detection capabilities](https://www.turnitin.com/blog/understanding-false-positives-within-our-ai-writing-detection-capabilities.html) ve [cümle düzeyi yanlış pozitif oranı](https://www.turnitin.co.uk/blog/understanding-the-false-positive-rate-for-sentences-of-our-ai-writing-detection-capability). Şirket beyanıdır; bağımsız ölçüm değildir.
+- Liang, W., Yuksekgonul, M., Mao, Y., Wu, E. ve Zou, J. (2023). [GPT detectors are biased against non-native English writers](https://pmc.ncbi.nlm.nih.gov/articles/PMC10382961/). *Patterns*, 4(7), 100779.
+
+Bu oranlar İngilizce metinlerde ve belirli araç sürümlerinde ölçülmüştür. Türkçe metinler ve güncel sürümler için oranlar farklı olabilir.
 
 ## Sınırlamalar
 

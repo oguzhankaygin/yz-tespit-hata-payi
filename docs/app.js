@@ -1,6 +1,7 @@
 import {enAzBir, ogrenciRiski, kurumRiski, bayes, monteCarlo, tamSayi} from './lib/olasilik.js';
 import {baslik, markdown, ortalama, politikaNotu, sayi, yuzde} from './lib/politika.js';
 import {istemOlustur, yanitiDogrula} from './lib/claude.js';
+import {etkinKaynak, kaynaklar} from './lib/kaynaklar.js';
 
 const bul = id => document.getElementById(id);
 const yaz = (id, metin) => { bul(id).textContent = metin; };
@@ -9,6 +10,7 @@ const K = 5000;
 let veri;
 let bolumler;
 let claudeVerisi;
+let secilenKaynak = null;
 
 function oge(ad, metin, ebeveyn) {
   const dugum = document.createElement(ad);
@@ -181,7 +183,9 @@ function guncelle() {
     const kurum = kurumRiski(p, n, N);
     const guven = bayes(pi, s, p);
     const sim = monteCarlo(p, n, K);
-    veri = {p, n, k, N, pi, s, ...riskler, kurum, ...guven, K, simulasyon: sim.risk};
+    const kaynak = etkinKaynak(secilenKaynak, p * 100, s * 100);
+    yaz('kaynak-durum', kaynak ? `Kullanılan oran: ${kaynak.ad}.` : '');
+    veri = {p, n, k, N, pi, s, ...riskler, kurum, ...guven, K, simulasyon: sim.risk, kaynak};
     bolumler = politikaNotu(veri);
     yaz('durum', '');
     yaz('risk', yuzde(veri.risk));
@@ -209,6 +213,25 @@ bul('girdiler').addEventListener('input', event => {
   if (['donem', 'ders', 'ders-odev'].includes(event.target.id)) return;
   guncelle();
 });
+for (const k of kaynaklar) {
+  const li = oge('li', '');
+  const baslikOge = oge('strong', `${k.ad}: yanlış pozitif %${k.fp.toLocaleString('tr-TR')}` +
+    (k.duyarlilik != null ? `, duyarlılık %${k.duyarlilik.toLocaleString('tr-TR')}` : ''));
+  const aciklama = oge('p', k.aciklama);
+  const baglanti = oge('a', 'Kaynak');
+  baglanti.href = k.url;
+  baglanti.rel = 'noopener';
+  const dugme = oge('button', 'Bu oranı kullan');
+  dugme.type = 'button';
+  dugme.addEventListener('click', () => {
+    secilenKaynak = k.id;
+    bul('fp').value = k.fp;
+    if (k.duyarlilik != null) bul('duyarlilik').value = k.duyarlilik;
+    guncelle();
+  });
+  li.append(baslikOge, aciklama, baglanti, ' ', dugme);
+  bul('kaynak-liste').append(li);
+}
 document.querySelectorAll('[data-fp]').forEach(dugme => {
   dugme.addEventListener('click', () => {
     bul('fp').value = dugme.dataset.fp;

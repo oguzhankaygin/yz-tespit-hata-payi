@@ -30,7 +30,7 @@ test('SW tüm statik dosyaları önbelleğe alır ve ağ kesilince son yanıtı 
           put: async ({url}, yanit) => onbellek.set(url, yanit)
         };
       },
-      keys: async () => ['yz-tespit-hata-payi-v0', 'yz-tespit-hata-payi-v1', 'baska-proje'],
+      keys: async () => ['yz-tespit-hata-payi-v0', 'yz-tespit-hata-payi-v1', 'yz-tespit-hata-payi-v2', 'baska-proje'],
       delete: async ad => silinen.push(ad)
     },
     fetch: async () => {
@@ -51,7 +51,7 @@ test('SW tüm statik dosyaları önbelleğe alır ve ağ kesilince son yanıtı 
   }
   for (const yol of eklenen) assert.ok(existsSync('docs/' + yol));
   await tetikle('activate');
-  assert.deepEqual(silinen, ['yz-tespit-hata-payi-v0']);
+  assert.deepEqual(silinen, ['yz-tespit-hata-payi-v0', 'yz-tespit-hata-payi-v1']);
   assert.equal(kontrol, true);
   onbellek.set(istek.url, {eski: true});
   assert.equal(await tetikle('fetch', {request: istek}), agYaniti);

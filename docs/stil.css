@@ -113,3 +113,6 @@ footer { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; padding-block: 1.5re
   main.cerceve { width: auto; }
   #politika, #not:not(:empty) { padding: 0; margin: 0; border: 0; background: white; }
 }
+.kaynak-liste { list-style: none; padding: 0; margin: .5rem 0 0; display: grid; gap: .75rem; }
+.kaynak-liste li { border-top: 1px solid currentColor; border-top-color: color-mix(in srgb, currentColor 20%, transparent); padding-top: .5rem; overflow-wrap: anywhere; }
+.kaynak-liste p { margin: .25rem 0; }

@@ -45,6 +45,12 @@
             <div class="dugmeler" role="group" aria-label="Örnek yanlış pozitif oranları">
               <button type="button" data-fp="1">%1</button><button type="button" data-fp="5">%5</button><button type="button" data-fp="10">%10</button>
             </div>
+            <details id="kaynak-oranlar">
+              <summary>Yayımlanmış oranlardan seç</summary>
+              <p>İtirazda dayanabileceğiniz, kaynağı belli oranlar. Her biri farklı koşulda ölçülmüştür.</p>
+              <ul id="kaynak-liste" class="kaynak-liste"></ul>
+            </details>
+            <p id="kaynak-durum" role="status"></p>
             <label>Ödev sayısı <input id="odev" type="number" min="0" max="100000" value="96" required></label>
             <label>En az kaç yanlış işaret? <input id="esik" type="number" min="0" max="100001" value="2" required></label>
             <details>

@@ -1,9 +1,9 @@
 const ON_EK = 'yz-tespit-hata-payi-';
-const CACHE = ON_EK + 'v1';
+const CACHE = ON_EK + 'v2';
 const DOSYALAR = [
   './', './index.html', './stil.css', './app.js', './sw.js', './.nojekyll',
   './manifest.webmanifest', './ikon.svg', './ikon-192.png', './ikon-512.png',
-  './lib/olasilik.js', './lib/politika.js', './lib/claude.js'
+  './lib/olasilik.js', './lib/politika.js', './lib/claude.js', './lib/kaynaklar.js'
 ];
 
 self.addEventListener('install', event => {

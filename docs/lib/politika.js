@@ -21,7 +21,8 @@ export function politikaNotu(v) {
       'Öğrenciye taslakları, sürüm geçmişini ve kaynak notlarını süreç kanıtı olarak sunma hakkı tanıyın.',
       'Gerekirse öğrencinin akıl yürütmesini ve yazım sürecini açıklayabileceği kısa bir sözlü görüşme düzenleyin.',
       'İtiraz için başvuru süresini, başvuru kanalını ve bağımsız incelemeyi yazılı olarak duyurun. Kararı gerekçesiyle bildirin.'
-    ]]
+    ]],
+    ...(v.kaynak ? [['Kaynak', [`${v.kaynak.aciklama} ${v.kaynak.atif} ${v.kaynak.url}`]]] : [])
   ];
 }
 
